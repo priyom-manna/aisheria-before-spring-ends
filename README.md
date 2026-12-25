@@ -1,12 +1,14 @@
 # Aisheria — Before Spring Ends
 
+**[🎮 Play Aisheria in your browser](https://aisheria-play-pm-26.viridkangaroo16.chatgpt.site)**
+
 A small, story-driven browser adventure about Aster and Ray, a wandering cat companion, exploring a magical winter world. Follow the story through seven regions, solve environmental puzzles, face spirits, and discover what awaits before spring ends.
 
 **Portfolio project 001 · Public Edition · v0.1.2**
 
 ## Play
 
-Open `index.html` in a modern browser. Choose **Explore in 3D** for the interactive WebGL experience or **Illustrated adventure** for the lightweight story and seven puzzles.
+Use the play link above or open `index.html` locally in a modern browser. Choose **Explore in 3D** for the interactive WebGL experience or **Illustrated adventure** for the lightweight story and seven puzzles.
 
 No package installation, build command, account or server is required. Landscape orientation is recommended for 3D, particularly on mobile.
 
