@@ -1,3 +1,5 @@
+[![Aisheria — Before Spring Ends, a snowy mountain village lit by a Christmas tree](media/banner.jpg)](https://aisheria-play-pm-26.viridkangaroo16.chatgpt.site)
+
 # Aisheria — Before Spring Ends
 
 **[🎮 Play Aisheria in your browser](https://aisheria-play-pm-26.viridkangaroo16.chatgpt.site)** · Public Edition v0.1.2
@@ -10,6 +12,14 @@ On Christmas Eve, a star shatters into seven lights and the roads go dark. Join 
 - **Illustrated adventure** to follow the story and solve seven puzzles in either orientation. This mode also works when 3D is unavailable.
 
 The game starts in **Light** mode. Tap **Graphics · Light** on the 3D title screen to enable **High** for soft shadows, denser scenery and higher resolution on supported screens. Tap again if movement becomes choppy.
+
+## Inside Lunaria
+
+Two frames from an earlier mobile playtest. On the way to the frozen cave, Aster follows the voice through the snow.
+
+![Aster among wildflowers in the snowy valley](media/explore.jpg)
+
+![Aster dashing toward the cave with a trail of petals](media/dash.jpg)
 
 ## 3D controls
 
