@@ -11,6 +11,10 @@
 
 These checks are limited: mocks do not exercise a real GPU, hardware audio output, camera gestures or full gameplay. This package preserves the tested standalone file without rewriting it.
 
+## Private playtest · 25 December 2026
+
+The project owner opened the hosted Public Edition on a phone and reported no remaining issues. The test browser reached the first illustrated scene after reporting 3D unavailable. Full completion and individual device checks below were not separately documented.
+
 ## Before public launch
 
 - [ ] Open on Android Chrome in landscape; verify controls and responsive layout.
