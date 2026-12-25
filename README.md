@@ -2,7 +2,7 @@
 
 A small, story-driven browser adventure about Aster and Ray, a wandering cat companion, exploring a magical winter world. Follow the story through seven regions, solve environmental puzzles, face spirits, and discover what awaits before spring ends.
 
-**Portfolio project 001 · Public Edition · v0.1.0**
+**Portfolio project 001 · Public Edition · v0.1.1**
 
 ## Play
 

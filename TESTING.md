@@ -28,3 +28,7 @@ The project owner opened the hosted Public Edition on a phone and reported no re
 - [ ] Once hosted, check the live URL on a signed-out browser.
 
 Performance and cross-browser compatibility have not been benchmarked. Do not report them as fully validated.
+
+## Texture update v0.1.1
+
+Static puzzle checks, simulated scene initialization and mocked audio tests passed again. The illustrated story opened in the browser. The browser lacked WebGL, so the new textures need a visual check on a 3D-capable device.
