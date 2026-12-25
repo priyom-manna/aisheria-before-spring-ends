@@ -1419,7 +1419,7 @@ R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap
 for(let p of [actor,cat,tree,arch,guide,homes,country,valley])p.traverse(o=>{if(o.isMesh&&o!==slope&&!o.material.isMeshBasicMaterial&&(!o.isInstancedMesh||o.material.map))o.castShadow=true})
 var detailed=true
 function quality(){
- detailed=!detailed;R.shadowMap.enabled=detailed;sun.castShadow=detailed;S.traverse(o=>{if(o.isInstancedMesh&&o.count>340){o.userData.originalCount??=o.count;o.count=detailed?o.userData.originalCount:Math.floor(o.userData.originalCount*.36)}})
+ detailed=!detailed;R.shadowMap.enabled=detailed;sun.castShadow=detailed;S.traverse(o=>{if(o.isInstancedMesh&&(o.userData.originalCount??o.count)>340){o.userData.originalCount??=o.count;o.count=detailed?o.userData.originalCount:Math.floor(o.userData.originalCount*.36)}})
  R.setPixelRatio(Math.min(devicePixelRatio,detailed?1.25:Math.min(.82,960/Math.max(innerWidth,innerHeight))));R.setSize(innerWidth,innerHeight)
  S.traverse(o=>{if(o.material)o.material.needsUpdate=true});closeBox()
 }

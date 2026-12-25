@@ -15,6 +15,15 @@ These checks are limited: mocks do not exercise a real GPU, hardware audio outpu
 
 The project owner opened the hosted Public Edition on a phone and reported no remaining issues. The test browser reached the first illustrated scene after reporting 3D unavailable. Full completion and individual device checks below were not separately documented.
 
+## v0.1.2 graphics regression check
+
+Run `node tests/graphics.cjs` from the project root. The test runs the graphics switch from index.html with simulated renderer objects. Previously, batches that fell below 341 instances in Light mode were skipped when returning to High.
+
+- Verified the restored v0.1.0 game against the original private deployment archive. The only game code change since that build is the instance threshold check. All nine images and three audio clips remain byte-identical.
+- In the scene simulation, seven adjusted groups returned to 8,942 total instances in High and 3,216 in Light through repeated switches. These totals describe scene data, not objects visible at once.
+- Checked High settings and finite scene transforms across seven region resets. Decoded music, wind and spirit audio successfully. Rechecked illustrated navigation and the audio controller.
+- Real-device WebGL rendering, frame rate and complete 3D traversal remain unverified for this patch.
+
 ## Before public launch
 
 - [ ] Open on Android Chrome in landscape; verify controls and responsive layout.

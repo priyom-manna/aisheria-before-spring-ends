@@ -2,13 +2,17 @@
 
 A small, story-driven browser adventure about Aster and Ray, a wandering cat companion, exploring a magical winter world. Follow the story through seven regions, solve environmental puzzles, face spirits, and discover what awaits before spring ends.
 
-**Portfolio project 001 · Public Edition · v0.1.0**
+**Portfolio project 001 · Public Edition · v0.1.2**
 
 ## Play
 
 Open `index.html` in a modern browser. Choose **Explore in 3D** for the interactive WebGL experience or **Illustrated adventure** for the lightweight story and seven puzzles.
 
 No package installation, build command, account or server is required. Landscape orientation is recommended for 3D, particularly on mobile.
+
+### Graphics
+
+The game starts in Light mode. On the 3D title screen, tap **Graphics · Light** once to switch to **Graphics · High** for full scenery density, increased resolution on high-density screens and soft shadows. Switch back if your phone struggles.
 
 ### Controls
 
