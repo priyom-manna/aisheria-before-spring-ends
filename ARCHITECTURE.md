@@ -1,30 +1,31 @@
-# Architecture
+# How Aisheria runs
 
-The browser game is a standalone HTML application, with embedded JavaScript, CSS, images and audio. The single-file structure is a deliberate choice for this first release: it preserves the existing playable artifact and simplifies offline use and static hosting.
+The game ships as one HTML file so a local copy can run offline. The tradeoff is a larger initial download and harder code reviews. The browser receives the bundled engine and media even if the player chooses the illustrated story.
 
-## Main components
+## Startup and fallback
 
-| Component | Responsibility |
+1. HTML and CSS display the story selector. Radio inputs and labels link the 26 illustrated screens.
+2. The two scripts marked `gameSource` stay inert until the player selects **Explore in 3D**. The startup script then runs Three.js r160 followed by the game script.
+3. The renderer requests WebGL 2, then WebGL 1. If initialization fails, the selector offers the illustrated adventure. The fallback has its own puzzle path.
+4. After initialization, the animation loop updates the scene, movement, camera and interface. Keyboard and touch controls share the gameplay actions.
+
+## Where to look in index.html
+
+| Search for | Responsibility |
 | --- | --- |
-| HTML/CSS | Title screen, HUD, dialogue, controls and illustrated adventure |
-| Three.js and WebGL | 3D scene graph, character and environmental rendering, cameras and animation |
-| Game logic | Region initialization, story state, movement, combat, puzzles and gliding |
-| Input | Touch joystick, contextual action buttons, keyboard input and camera control |
-| Web Audio | Embedded music/ambience loops, effects, spirit cues and mix settings |
-| localStorage | Local checkpoints and sound preferences; no backend required |
-| Illustrated fallback | Story panels and answer/retry navigation without 3D rendering |
+| `id="read0"` | Illustrated opening and branching story |
+| `function quality(` | Pixel ratio, shadows and scenery density |
+| `function save(` and `function load(` | Checkpoints keyed by the page path in browser storage |
+| `AUDIO_ASSETS` | Embedded music, wind and spirit cue |
+| `unlockAudio` | Web Audio startup after user interaction |
+| `window.readyForPlay` | Handoff from selector to the 3D game |
 
-## Execution flow
+## Graphics
 
-1. Display the illustrated title screen.
-2. Initialize the bundled 3D engine and resources when supported.
-3. Offer the interactive 3D mode; keep the illustrated mode available if rendering is unavailable.
-4. Process controls and update simulation state and animation during gameplay.
-5. Advance dialogue, puzzle and combat states and save local progress at game-controlled checkpoints.
-6. Unlock audio after a user interaction, apply preference settings and suspend audio as appropriate.
+Light limits pixel ratio to 0.82 and the longest drawing dimension to about 960 pixels. It disables shadows and keeps 36% of instances in groups originally larger than 340. High restores full groups, enables soft shadows and caps pixel ratio at 1.25. The cap limits GPU work on high-density screens.
 
-Browser rendering and audio capabilities vary by device. The fallback mode is not a full simulation of the 3D gameplay.
+## Persistence and deployment
 
-## Future improvements
+Checkpoints use `aisheria-public-v1` plus the page path. Audio preferences use `aisheria-audio-v1`. Storage is browser-local. The game has no account or cloud-save backend.
 
-If development continues, extract engine, game state, input and audio modules from the monolithic HTML while retaining the playable release. Add reproducible integration tests, browser compatibility tests and performance measurements before optimization.
+The public play link points to a separately hosted static copy. After a game change, run the checks and deploy the same tested HTML to the game host. A documentation commit alone does not update the hosted game.

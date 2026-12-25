@@ -1,4 +1,17 @@
-# Verification and release checklist
+# Verification and playtesting
+
+## Repeatable checks
+
+Run `node tests/check.cjs` from the repository root with Node.js 18 or newer. No external packages are needed. A failed assertion stops the run.
+
+The suite parses all three scripts, checks the bundled license notice, follows every illustrated choice and retry, inspects WebP containers and MP3 headers, and runs the graphics regression test. Media header checks do not decode the files. The scene and audio simulations below were separate development checks.
+
+## Short review after changes
+
+1. Open the play link and choose **Illustrated adventure**. Follow the bell, try a wrong answer and retry.
+2. Reload and select **Explore in 3D**. Switch Light → High → Light → High and check that foliage returns.
+3. Check movement, camera, jump and sound on the opening ridge. Avoid starting over if you want to keep a checkpoint.
+
 
 ## Checks performed during development
 
@@ -24,7 +37,7 @@ Run `node tests/graphics.cjs` from the project root. The test runs the graphics 
 - Checked High settings and finite scene transforms across seven region resets. Decoded music, wind and spirit audio successfully. Rechecked illustrated navigation and the audio controller.
 - Real-device WebGL rendering, frame rate and complete 3D traversal remain unverified for this patch.
 
-## Before public launch
+## Remaining device and release checks
 
 - [ ] Open on Android Chrome in landscape; verify controls and responsive layout.
 - [ ] Open on desktop Chrome/Firefox; verify keyboard and camera controls.
@@ -32,8 +45,8 @@ Run `node tests/graphics.cjs` from the project root. The test runs the graphics 
 - [ ] Complete the illustrated adventure and retry paths.
 - [ ] Check checkpoints after reload and audio preferences.
 - [ ] Check volume on headphones and speakers, including dash, dialogue cues and ambient loops.
-- [ ] Confirm recovery on a device without working WebGL.
+- [x] Confirm the illustrated story opens after 3D startup fails in the test browser.
 - [ ] Review embedded asset provenance and distribution permissions.
-- [ ] Once hosted, check the live URL on a signed-out browser.
+- [ ] Check the live URL on a signed-out browser.
 
 Performance and cross-browser compatibility have not been benchmarked. Do not report them as fully validated.

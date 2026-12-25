@@ -1,57 +1,45 @@
 # Aisheria — Before Spring Ends
 
-**[🎮 Play Aisheria in your browser](https://aisheria-play-pm-26.viridkangaroo16.chatgpt.site)**
+**[🎮 Play Aisheria in your browser](https://aisheria-play-pm-26.viridkangaroo16.chatgpt.site)** · Public Edition v0.1.2
 
-A small, story-driven browser adventure about Aster and Ray, a wandering cat companion, exploring a magical winter world. Follow the story through seven regions, solve environmental puzzles, face spirits, and discover what awaits before spring ends.
+On Christmas Eve, a star shatters into seven lights and the roads go dark. Join Aster and Ray, a white cat with a bell, on a journey to bring the lights home.
 
-**Portfolio project 001 · Public Edition · v0.1.2**
+## Choose how to play
 
-## Play
+- **Explore in 3D** to glide through seven regions, face spirits and solve environmental puzzles. Use a WebGL-capable browser and turn your phone sideways.
+- **Illustrated adventure** to follow the story and solve seven puzzles in either orientation. This mode also works when 3D is unavailable.
 
-Use the play link above or open `index.html` locally in a modern browser. Choose **Explore in 3D** for the interactive WebGL experience or **Illustrated adventure** for the lightweight story and seven puzzles.
+The game starts in **Light** mode. Tap **Graphics · Light** on the 3D title screen to enable **High** for soft shadows, denser scenery and higher resolution on supported screens. Tap again if movement becomes choppy.
 
-No package installation, build command, account or server is required. Landscape orientation is recommended for 3D, particularly on mobile.
+## 3D controls
 
-### Graphics
-
-The game starts in Light mode. On the 3D title screen, tap **Graphics · Light** once to switch to **Graphics · High** for full scenery density, increased resolution on high-density screens and soft shadows. Switch back if your phone struggles.
-
-### Controls
-
-| Action | Desktop | Mobile |
+| Action | Keyboard | Touch |
 | --- | --- | --- |
-| Move | WASD | Touch joystick |
-| Look | Arrow keys / drag | Drag |
-| Jump | Space | Jump button |
-| Dash | Left Shift | Dash button |
-| Attack | F | Slash button |
-| Special abilities | Q / R | On-screen ability buttons |
+| Move | WASD | Left joystick |
+| Look | Arrow keys | Drag on the right |
+| Jump / glide | Space, then Space in midair | Jump, then Glide |
+| Dash | Left Shift | Dash |
+| Slash | F | Slash |
+| Petals / shield | Q / R | Ability buttons |
 | Interact | E | Contextual action button |
-| Dialogue | Enter or on-screen button | On-screen button |
+| Advance dialogue | Enter | Dialogue button |
 
-Available actions change during puzzles, combat and gliding. Audio settings allow independent control of music, ambience and spirit cues, as well as mute.
+**Progress** saves at checkpoints in the current browser when local storage is available. Changing browsers, clearing site data or switching to a local copy can make a previous checkpoint unavailable. Sound settings let you adjust music, wind and spirit cues separately.
 
-## What I explored
+## Run locally
 
-- Interactive 3D scenes, third-person navigation and contextual controls
-- Narrative progression, puzzles, combat and gliding
-- Mobile-oriented UI and an illustrated fallback for devices without usable WebGL
-- Browser-local checkpoint and audio preference storage
-- Embedded audio, restrained feedback effects and magical ambience
-- Packaging a dependency-bundled browser game for static hosting
+Download the repository and open `index.html` in a browser. Three.js, images and audio are embedded in the file. No package installation or build step is needed to play. If your phone opens the file as text, use the play link above.
 
-## Technology
+## Development
 
-HTML, CSS, JavaScript, bundled Three.js, WebGL, Web Audio and browser localStorage. The game is intentionally packaged in a self-contained HTML file.
+This is my first game portfolio project. I directed the concept and playtesting, and used AI assistance for implementation, artwork, audio and debugging.
 
-## Development and verification
+One bug surfaced when switching graphics modes. Light reduced a group of 555 scenery objects to 199. High then skipped the group because its reduced count fell below the optimization threshold. The fix uses the original count, and a regression test checks repeated switches.
 
-This is my first game portfolio project. I directed the concept, game design, creative decisions and iterative feedback while working with AI-assisted development tools on implementation, debugging and assets. It is a learning project, not a claim of a production-grade game engine or independently authored code.
+Run the offline checks with Node.js from the repository root.
 
-Static story-path checks, script syntax checks and mocked game/audio initialization checks were performed. The final audio build still needs end-to-end testing on real browsers and devices; see [TESTING.md](TESTING.md).
+```sh
+node tests/check.cjs
+```
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for a technical overview and [ASSET-NOTICES.md](ASSET-NOTICES.md) for third-party and release considerations.
-
-## Release status
-
-Pre-release portfolio build. Public distribution should follow final device testing and asset provenance review. No general project-wide redistribution license is asserted at this stage; the bundled Three.js license notice is retained in the HTML.
+[Architecture](ARCHITECTURE.md) · [Testing and limitations](TESTING.md) · [Assets and credits](ASSET-NOTICES.md)
